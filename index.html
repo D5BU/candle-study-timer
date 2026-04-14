@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candle Study Timer</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Interactive Controls Panel -->
+        <main class="panel controls-panel glass-effect">
+            <header>
+                <h1>Study Timer</h1>
+                <p class="subtitle">Focus and let the candle melt</p>
+            </header>
+
+            <section class="technique-config">
+                <label for="technique-select">Study Technique</label>
+                <div class="custom-select-wrapper">
+                    <select id="technique-select" class="dropdown">
+                        <option value="pomodoro" duration="25" break="5">Pomodoro Sync (25m Focus / 5m Break)</option>
+                        <option value="rule5217" duration="52" break="17">The 52/17 Rule (52m Focus / 17m Break)</option>
+                        <option value="ultradian" duration="90" break="20">Ultradian Rhythm (90m Focus / 20m Break)</option>
+                        <option value="manual">Manual Input</option>
+                    </select>
+                </div>
+                
+                <div id="manual-inputs" class="manual-inputs hidden">
+                    <div class="input-group">
+                        <label for="manual-focus">Focus (min)</label>
+                        <input type="number" id="manual-focus" min="1" max="300" value="20">
+                    </div>
+                    <div class="input-group">
+                        <label for="manual-break">Break (min)</label>
+                        <input type="number" id="manual-break" min="1" max="60" value="5">
+                    </div>
+                </div>
+            </section>
+
+            <section class="timer-section">
+                <div class="mode-badge focus-mode" id="current-mode">FOCUS</div>
+                <div class="timer-display" id="time-left">20:00</div>
+            </section>
+
+            <section class="action-buttons">
+                <button id="start-btn" class="btn primary-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    Start
+                </button>
+                <button id="pause-btn" class="btn secondary-btn" disabled>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                    Pause
+                </button>
+                <button id="reset-btn" class="btn danger-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>
+                    Reset
+                </button>
+            </section>
+        </main>
+
+        <!-- Dynamic Candle Setup -->
+        <aside class="panel visual-panel">
+            <div class="candle-wrapper">
+                <div class="candle-environment glow"></div>
+                <div class="candle">
+                    <div class="flame-wrapper" id="flame">
+                        <div class="flame-core"></div>
+                        <div class="flame-halo"></div>
+                    </div>
+                    <div class="wick"></div>
+                    <div class="candle-wax" id="candle-wax">
+                        <div class="wax-lip"></div>
+                        <!-- Drips to enhance the feeling of a burning candle -->
+                        <div class="drip drip-left"></div>
+                        <div class="drip drip-right"></div>
+                    </div>
+                    <div class="candle-base-shadow"></div>
+                </div>
+                <div class="plate"></div>
+            </div>
+        </aside>
+
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
